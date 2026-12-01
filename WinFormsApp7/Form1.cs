@@ -14,7 +14,7 @@ namespace AbiturientApp
 
         private void buttonAdd_Click(object sender, EventArgs e)
         {
-            City_F dialog = new City_F();
+            DialofForm dialog = new DialogForm();
             dialog.Text = "Добавление города";
             if (dialog.ShowDialog() == DialogResult.OK)
             {
@@ -45,7 +45,7 @@ namespace AbiturientApp
             TCity city = listBoxAbits.SelectedItem as TCity;
             if (city == null) return;
 
-            City_F dialog = new City_F();
+            DialogForm dialog = new DialogForm();
             dialog.Text = "Изменение данных";
             dialog.Nazvanie_TB.Text = city.Nazvanie;
             dialog.Glava_TB.Text    = city.Glava;
@@ -70,7 +70,7 @@ namespace AbiturientApp
                 MessageBox.Show("Не выбран элемент в списке", "Информация");
         }
 
-        // === ГЛАВНОЕ: вывод городов по возрастанию наименования ===
+       
         private void buttonSort_Click(object sender, EventArgs e)
         {
             if (listBoxAbits.Items.Count == 0)
@@ -79,30 +79,28 @@ namespace AbiturientApp
                 return;
             }
 
-            // Собираем все города из списка
+         
             List<TCity> cities = new List<TCity>();
             foreach (var item in listBoxAbits.Items)
             {
                 if (item is TCity c) cities.Add(c);
             }
 
-            // Сортируем по наименованию города (по возрастанию)
+           
             cities.Sort((a, b) => string.Compare(
                 a.Nazvanie, b.Nazvanie,
                 StringComparison.CurrentCultureIgnoreCase));
 
-            // Формируем строки нужного формата
+           
             List<string> lines = new List<string>();
             foreach (TCity c in cities)
                 lines.Add($"{c.Nazvanie} {c.Glava} {c.Rajony} {c.Zhiteli}");
 
-            // Выводим — в отдельном окне и/или в ListBox
+          
             MessageBox.Show(string.Join(Environment.NewLine, lines),
                             "Города по возрастанию наименования");
 
-            // Если нужен вывод прямо в listBox — очистить и залить отсортированные строки:
-            // listBoxAbits.Items.Clear();
-            // foreach (string s in lines) listBoxAbits.Items.Add(s);
+            
         }
     }
 }
