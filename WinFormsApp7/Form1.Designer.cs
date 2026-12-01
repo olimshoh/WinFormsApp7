@@ -8,7 +8,7 @@
         private Button buttonChange;
         private Button buttonDel;
         private Label label1;
-
+        private Button buttonSort;
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -28,7 +28,7 @@
             this.SuspendLayout();
 
             // label1
-            this.label1.Text = "Список абитуриентов:";
+            this.label1.Text = "Список городов";
             this.label1.Location = new System.Drawing.Point(20, 10);
             this.label1.Size = new System.Drawing.Size(200, 20);
 
@@ -57,7 +57,14 @@
             this.buttonDel.Size = new System.Drawing.Size(100, 30);
             this.buttonDel.TabIndex = 3;
             this.buttonDel.Click += new System.EventHandler(this.buttonDel_Click);
-
+// buttonSort
+this.buttonSort = new Button();
+this.buttonSort.Text = "Сортировать по названию";
+this.buttonSort.Location = new System.Drawing.Point(290, 150);
+this.buttonSort.Size = new System.Drawing.Size(100, 30);
+this.buttonSort.TabIndex = 4;
+this.buttonSort.Click += new System.EventHandler(this.buttonSort_Click);
+this.Controls.Add(this.buttonSort);
             // Form1
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = AutoScaleMode.Font;
@@ -67,7 +74,9 @@
             this.Controls.Add(this.buttonAdd);
             this.Controls.Add(this.buttonChange);
             this.Controls.Add(this.buttonDel);
-            this.Text = "Абитуриенты";
+            this.Controls.Add(this.buttonSort);
+            
+            this.Text = "Города";
             this.ResumeLayout(false);
         }
     }
